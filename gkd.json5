@@ -1,7 +1,7 @@
 {
   "id": 1832067419,
   "name": "个人规则",
-  "version": 3,
+  "version": 4,
   "updateUrl": "https://raw.githubusercontent.com/Zeknes/gkd-rules/main/gkd.json5",
   "apps": [
     {
@@ -24,6 +24,88 @@
               "action": "clickNode"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "com.sankuai.meituan",
+      "name": "美团",
+      "groups": [
+        {
+          "key": 1,
+          "name": "功能类-申请退款后自动选原因并提交",
+          "desc": "进入「申请退款」页后：打开退款原因 -> 选「不想要了/计划有变/其他」 -> 确定 -> 提交 -> 处理提交后的确认弹窗",
+          "actionCd": 2000,
+          "activityIds": [
+            "com.meituan.android.mrn.container"
+          ],
+          "rules": [
+            {
+              "key": 1,
+              "name": "打开退款原因选择",
+              "action": "clickNode",
+              "matches": [
+                "[text=\"申请退款\"]",
+                "[text=\"退款原因\"] < ViewGroup + @ViewGroup[clickable=true] > TextView[text=null]"
+              ],
+              "excludeMatches": [
+                "[text=\"退款原因\"] + ViewGroup + ViewGroup > ScrollView"
+              ]
+            },
+            {
+              "key": 2,
+              "name": "选择退款原因",
+              "action": "clickNode",
+              "excludeMatches": [
+                "[text=\"退款原因\"] + ViewGroup + ViewGroup > ScrollView > ViewGroup > ViewGroup[clickable=true][childCount=3]"
+              ],
+              "anyMatches": [
+                "[text=\"退款原因\"] + ViewGroup + ViewGroup > ScrollView > ViewGroup > @ViewGroup[clickable=true] > TextView[text*=\"不想要了\"]",
+                "[text=\"退款原因\"] + ViewGroup + ViewGroup > ScrollView > ViewGroup > @ViewGroup[clickable=true] > TextView[text^=\"计划有变\"]",
+                "[text=\"退款原因\"] + ViewGroup + ViewGroup > ScrollView > ViewGroup > @ViewGroup[clickable=true] > TextView[text=\"其他\" || text=\"其他原因\"]"
+              ],
+              "actionDelay": 500
+            },
+            {
+              "key": 3,
+              "name": "确认退款原因",
+              "action": "clickNode",
+              "matches": [
+                "[text=\"申请退款\"]",
+                "ScrollView > ViewGroup > ViewGroup[clickable=true][childCount=3]",
+                "[text=\"取消\"] < ViewGroup[clickable=true] + @ViewGroup[clickable=true] > ViewGroup > TextView[text=\"确定\"]"
+              ],
+              "actionDelay": 300
+            },
+            {
+              "key": 4,
+              "name": "提交退款申请",
+              "action": "clickNode",
+              "matches": [
+                "[text=\"申请退款\"]",
+                "[text=\"退款原因\"] < ViewGroup + ViewGroup[clickable=true] > TextView[text.length>0]",
+                "@ViewGroup[clickable=true] > ViewGroup > TextView[text=\"提交\"]"
+              ],
+              "excludeMatches": [
+                "[text=\"退款原因\"] + ViewGroup + ViewGroup > ScrollView"
+              ],
+              "actionCd": 5000,
+              "actionMaximum": 1
+            },
+            {
+              "key": 5,
+              "name": "提交后的二次确认弹窗",
+              "preKeys": [
+                4
+              ],
+              "action": "click",
+              "anyMatches": [
+                "[text=\"确认退款\" || text=\"确定退款\" || text=\"仍要退款\" || text=\"仍然退款\" || text=\"坚持退款\" || text=\"继续退款\" || text=\"确认申请\" || text=\"确认提交\" || text=\"残忍退款\" || text=\"狠心退款\"][visibleToUser=true]"
+              ],
+              "actionMaximum": 1
+            }
+          ],
+          "enable": true
         }
       ]
     }
