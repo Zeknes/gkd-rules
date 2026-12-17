@@ -50,7 +50,9 @@ case "$*" in
  assert subprocess.run(cmd,env=dict(env,BUSY='1'),timeout=7).returncode!=0 and log.read_text().count('--remove')==1
  print('HTTP and simulated ADB lifecycle passed')
 if '--public' in sys.argv:
- remote=json.loads(urllib.request.build_opener(urllib.request.ProxyHandler({})).open(PUBLIC_URL).read())
+ public_env={k:v for k,v in os.environ.items() if k not in {'GH_TOKEN','GITHUB_TOKEN'}}
+ raw=subprocess.run(['curl','--noproxy','*','-fsSL','--max-time','30',PUBLIC_URL],check=True,capture_output=True,timeout=40,env=public_env).stdout
+ remote=json.loads(raw)
  assert remote==d and remote['updateUrl']==PUBLIC_URL
  candidate=copy.deepcopy(remote); candidate['version']=remote['version']+1
  assert candidate['id']==remote['id'] and candidate['version']>remote['version']
