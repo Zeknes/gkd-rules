@@ -1,0 +1,33 @@
+{
+  "id": 1832067419,
+  "name": "个人规则",
+  "version": 3,
+  "updateUrl": "https://raw.githubusercontent.com/Zeknes/gkd-rules/main/gkd.json5",
+  "apps": [
+    {
+      "id": "com.alibaba.android.rimet",
+      "name": "钉钉",
+      "groups": [
+        {
+          "key": 1,
+          "name": "首页顶部图片推广（含千问，非品牌专属）",
+          "enable": false,
+          "activityIds": "com.alibaba.android.rimet.biz.LaunchHomeActivity",
+          "actionMaximum": 1,
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[id=\"com.alibaba.android.rimet:id/nested_frame_ly_id\"][clickable=false] > [id=\"com.alibaba.android.rimet:id/drop_down_view_id\"][clickable=false] > [id=\"com.alibaba.android.rimet:id/header_panel_id\"][clickable=false] > FrameLayout[id=\"com.alibaba.android.rimet:id/container\"][clickable=false] > FrameLayout[id=\"com.alibaba.android.rimet:id/chatting_card_view\"][clickable=false] > ImageView[id=\"com.alibaba.android.rimet:id/image\"][clickable=true]",
+                "[id=\"com.alibaba.android.rimet:id/nested_frame_ly_id\"][clickable=false] > [id=\"com.alibaba.android.rimet:id/drop_down_view_id\"][clickable=false] > [id=\"com.alibaba.android.rimet:id/header_panel_id\"][clickable=false] > FrameLayout[id=\"com.alibaba.android.rimet:id/container\"][clickable=false] > @FrameLayout[id=\"com.alibaba.android.rimet:id/layout_close\"][clickable=true] > TextView[id=\"com.alibaba.android.rimet:id/icft_close\"][clickable=false][text=\"\"]"
+              ],
+              "action": "clickNode"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalGroups": [],
+  "categories": []
+}
